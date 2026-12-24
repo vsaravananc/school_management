@@ -1,0 +1,28 @@
+{
+  "name": "school_management_backend",
+  "version": "1.0.0",
+  "description": "learning the backend by building the school management system",
+  "keywords": [
+    "learning",
+    "backend",
+    "school_management"
+  ],
+  "license": "ISC",
+  "author": "saravanan v",
+  "type": "module",
+  "main": "src/server.ts",
+  "scripts": {
+    "dev": "tsx watch src/server.ts"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "joi": "^18.3.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/joi": "^17.2.2",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
