@@ -1,0 +1,14 @@
+import { Pool } from "pg";
+import { configuration } from "./config.ts";
+
+const db = new Pool({
+    connectionString : configuration.database_url
+});
+
+try {
+    db.query('SELECT 1');
+} catch (error) {
+    throw new Error('Unable to connect with databse');
+}
+
+export default db;
