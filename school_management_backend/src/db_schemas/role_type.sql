@@ -1,0 +1,1 @@
+create type roles as enum ('admin', 'teacher', 'student', 'parent');

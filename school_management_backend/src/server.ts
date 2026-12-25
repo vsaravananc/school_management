@@ -10,7 +10,7 @@ async function start_server() {
             console.log(`http://localhost:${configuration.port}`);
         });
     } catch (error) {
-        console.log('Error :', error)
+        console.error('Error :', error)
         process.exit(1);
     }
 }
