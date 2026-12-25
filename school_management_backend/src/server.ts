@@ -1,11 +1,18 @@
 import { configuration } from "./config/config.ts";
-import db from "./config/db.ts";
+import { check_database_connection } from "./config/db.ts";
 import app from "./app.ts";
 
-db.addListener('connect', () => {
-    console.log('successfully connected with database')
-});
+async function start_server() {
+    try {
+        await check_database_connection()
+        console.log('Successfully connected with database.');
+        app.listen(configuration.port, () => { 
+            console.log(`http://localhost:${configuration.port}`);
+        });
+    } catch (error) {
+        console.log('Error :', error)
+        process.exit(1);
+    }
+}
 
-app.listen(configuration.port, () => {
-    console.log(`http://localhost:${configuration.port}`);
-});
+start_server();

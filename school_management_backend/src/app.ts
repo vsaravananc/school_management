@@ -5,11 +5,11 @@ const app = Express();
 
 app.use(Express.json());
 
-app.get('/', (req: Request, res: Response) => {
+app.get('/health', (req: Request, res: Response) => {
     res.status(200).json({
         'success': true,
-        'message': 'hey its working good'
-    })
+        'message': 'hey im working good'
+    });
 });
 
 app.use(adminRouter);
