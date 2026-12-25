@@ -3,6 +3,8 @@ import adminRouter from './routes/admin/index.ts';
 
 const app = Express();
 
+app.use(Express.json());
+
 app.get('/', (req: Request, res: Response) => {
     res.status(200).json({
         'success': true,
