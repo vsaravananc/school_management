@@ -1,18 +1,20 @@
 import type { Request, Response, NextFunction } from "express";
-import { registerValidation } from "../../validators/auth.validators.ts";
+import { registerServices } from "../../services/admin/admin.services.ts";
 
-export const registerController = (
+export const registerController = async (
     req: Request,
     res: Response,
     next: NextFunction) => {
     try {
+        const { name, email, password } = req.body;
+        const response = await registerServices(name, email, password);
         return res.status(200).json({
             'success': true,
-            'message': 'happy to have you'
+            'message': response
         });
 
     } catch (error) {
-        throw next(error);
+        return next(error);
     }
 }
 
