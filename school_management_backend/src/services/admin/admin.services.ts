@@ -15,12 +15,13 @@ export const registerServices = async (
     email: string,
     password: string
 ) => {
-    const adminIsExists = await checkAdminExists(email);
+    let trimEmail = email.toLowerCase().trim();
+    const adminIsExists = await checkAdminExists(trimEmail);
     if (adminIsExists) {
         throw new AppError("User already exist", 409)
     }
     const hash_password = await hashPassword(password);
-    const insert = await insertAdmin(name, email, hash_password);
+    const insert = await insertAdmin(name, trimEmail, hash_password);
     if (insert.rowCount == null || insert.rowCount === 0) {
         throw new AppError("Unable to create a account", 500)
     }
@@ -31,8 +32,9 @@ export const loginServices = async (
     email: string,
     password: string
 ) => {
+    let trimEmail = email.toLowerCase().trim();
     const appError: AppError = new AppError('No user found on this email or password', 401);
-    const admin = await findAdminByEmail(email);
+    const admin = await findAdminByEmail(trimEmail);
     if (!admin) {
         throw appError;
     }
@@ -41,7 +43,7 @@ export const loginServices = async (
         throw appError;
     }
     if (!admin.userIsActive) {
-        throw new AppError("You'r account is susspended contact the admin", 403);
+        throw new AppError("Your account is suspended. Contact the admin", 403);
     }
     return { ...admin, userPasswordHash: undefined };
 }

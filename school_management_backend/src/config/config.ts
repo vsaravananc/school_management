@@ -9,5 +9,5 @@ if (!process.env.DATABASE_URL) {
 export const configuration = {
     port : process.env.PORT || 3000,
     database_url : process.env.DATABASE_URL,
-    hash_count : process.env.HASH_COUNT,
+    hash_count : process.env.HASH_COUNT || 12,
 };

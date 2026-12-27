@@ -7,7 +7,7 @@ export const registerController = async (
     next: NextFunction) => {
     try {
         const { name, email, password } = req.body;
-        const response = await registerServices(name, email.toLowerCase(), password);
+        const response = await registerServices(name, email, password);
         return res.status(201).json({
             'success': true,
             'message': response
