@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { registerServices } from "../../services/admin/admin.services.ts";
+import { loginServices, registerServices } from "../../services/admin/admin.services.ts";
 
 export const registerController = async (
     req: Request,
@@ -8,7 +8,7 @@ export const registerController = async (
     try {
         const { name, email, password } = req.body;
         const response = await registerServices(name, email, password);
-        return res.status(200).json({
+        return res.status(201).json({
             'success': true,
             'message': response
         });
@@ -17,10 +17,17 @@ export const registerController = async (
     }
 }
 
-export const authController = (req: Request, res: Response) => {
-    res.status(200).json({
-        'success': true,
-        'message': 'call from the admin'
-    })
+export const loginController = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const { email, password } = req.body;
+        const response = await loginServices(email, password);
+        return res.status(200).json({ 'succes': true, 'message': 'working on it', 'data': response })
+    } catch (error) {
+        next(error);
+    }
 }
 

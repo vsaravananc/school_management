@@ -1,10 +1,13 @@
 import { Router } from "express";
 import {
-    authController,
+    loginController,
     registerController
 } from "../../controllers/admin/auth.controllers.ts";
 import { validate } from "../../middlewars/middlewar.ts";
-import { registerValidation } from "../../validators/auth.validators.ts";
+import { 
+    loginValidator, 
+    registerValidation 
+} from "../../validators/auth.validators.ts";
 
 
 const authAdminRouter = Router();
@@ -14,9 +17,10 @@ authAdminRouter.post(
     validate(registerValidation), 
     registerController
 );
-authAdminRouter.get(
+authAdminRouter.post(
     '/login', 
-    authController
+    validate(loginValidator),
+    loginController
 );
 
 

@@ -1,6 +1,13 @@
 import { AppError } from "../../config/error.ts";
-import { findAdminByEmail, insertAdmin } from "../../database/admin/admin.database.ts"
-import { hashPassword } from "../../util/password.bcrypt.ts";
+import {
+    checkAdminExists,
+    insertAdmin,
+    findAdminByEmail
+} from "../../database/admin/admin.database.ts"
+import {
+    compareHashPassword,
+    hashPassword
+} from "../../util/password.bcrypt.ts";
 
 
 export const registerServices = async (
@@ -8,8 +15,8 @@ export const registerServices = async (
     email: string,
     password: string
 ) => {
-    const haveAdmin = await findAdminByEmail(email);
-    if (haveAdmin != null && haveAdmin > 0) {
+    const adminIsExists = await checkAdminExists(email);
+    if (adminIsExists) {
         throw new AppError("User already exist", 409)
     }
     const hash_password = await hashPassword(password);
@@ -20,3 +27,18 @@ export const registerServices = async (
     return "Successfully added the user";
 }
 
+export const loginServices = async (
+    email: string,
+    password: string
+) => {
+    const appError: AppError = new AppError('No user found on this email or password', 409);
+    const admin = await findAdminByEmail(email);
+    if (!admin) {
+        throw appError;
+    }
+    const isPasswordMatched = await compareHashPassword(admin.userPasswordHash, password);
+    if (!isPasswordMatched) {
+        throw appError;
+    }
+    return { ...admin, userPasswordHash: undefined };
+}
