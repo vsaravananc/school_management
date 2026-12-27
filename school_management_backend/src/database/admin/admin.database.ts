@@ -14,7 +14,7 @@ export const insertAdmin = async (name: string, email: string, hash_password: st
 }
 
 export const findAdminByEmail = async (email: string): Promise<UserModel | null> => {
-    const admin = await db.query('select user_id , user_role , user_is_active ,user_password_hash from tb_users where user_email = $1', [email]);
+    const admin = await db.query('select user_id , user_role , user_is_active ,user_password_hash from tb_users where user_email = $1 and user_role = $2', [email, 'admin']);
     if (!admin || !admin.rowCount || admin.rowCount < 1) return null;
     const { user_id, user_role, user_is_active, user_password_hash } = admin.rows[0];
     return new UserModel(user_id, user_role, user_is_active, user_password_hash);

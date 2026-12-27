@@ -24,8 +24,12 @@ export const loginController = async (
 ) => {
     try {
         const { email, password } = req.body;
-        const response = await loginServices(email, password);
-        return res.status(200).json({ 'succes': true, 'message': 'working on it', 'data': response })
+        const userData = await loginServices(email, password);
+        return res.status(200).json({
+            'success': true,
+            'message': 'Successfully login.',
+            'data': userData
+        })
     } catch (error) {
         next(error);
     }

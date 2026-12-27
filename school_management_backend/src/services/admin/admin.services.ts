@@ -21,7 +21,7 @@ export const registerServices = async (
     }
     const hash_password = await hashPassword(password);
     const insert = await insertAdmin(name, email, hash_password);
-    if (insert.rowCount == null || insert.rowCount < 0) {
+    if (insert.rowCount == null || insert.rowCount === 0) {
         throw new AppError("Unable to create a account", 500)
     }
     return "Successfully added the user";
@@ -31,7 +31,7 @@ export const loginServices = async (
     email: string,
     password: string
 ) => {
-    const appError: AppError = new AppError('No user found on this email or password', 409);
+    const appError: AppError = new AppError('No user found on this email or password', 401);
     const admin = await findAdminByEmail(email);
     if (!admin) {
         throw appError;
@@ -40,5 +40,6 @@ export const loginServices = async (
     if (!isPasswordMatched) {
         throw appError;
     }
+    
     return { ...admin, userPasswordHash: undefined };
 }

@@ -13,5 +13,8 @@ export const errorMiddlewar = (
             'message': error.message
         })
     }
-    next();
+    return res.status(500).json({
+        'success': false,
+        'message': 'Internal server error.'
+    });
 }
