@@ -12,7 +12,6 @@ export const registerController = async (
             'success': true,
             'message': response
         });
-
     } catch (error) {
         return next(error);
     }
