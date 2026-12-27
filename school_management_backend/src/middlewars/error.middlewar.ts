@@ -1,10 +1,11 @@
-import type { Request, Response } from "express"
+import type { Request, Response, NextFunction } from "express"
 import { AppError } from "../config/error.js";
 
 export const errorMiddlewar = (
     error: Error | AppError | undefined,
     req: Request,
     res: Response,
+    next: NextFunction
 ) => {
     if (error instanceof AppError) {
         return res.status(error.statusCode).json({
