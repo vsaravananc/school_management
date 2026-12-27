@@ -40,6 +40,8 @@ export const loginServices = async (
     if (!isPasswordMatched) {
         throw appError;
     }
-    
+    if (!admin.userIsActive) {
+        throw new AppError("You'r account is susspended contact the admin", 403);
+    }
     return { ...admin, userPasswordHash: undefined };
 }
