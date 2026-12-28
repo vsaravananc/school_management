@@ -8,6 +8,7 @@ import {
     compareHashPassword,
     hashPassword
 } from "../../util/password.bcrypt.ts";
+import { generat_token } from "../../util/token.generation.ts";
 
 
 export const registerServices = async (
@@ -45,5 +46,6 @@ export const loginServices = async (
     if (!admin.userIsActive) {
         throw new AppError("Your account is suspended. Contact the admin", 403);
     }
-    return { ...admin, userPasswordHash: undefined };
+    const token = generat_token({ ...admin, userPasswordHash: undefined })
+    return token;
 }
