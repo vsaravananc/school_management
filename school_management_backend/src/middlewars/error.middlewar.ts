@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from "express"
 import { AppError } from "../config/error.js";
+import jwt from "jsonwebtoken";
 
 export const errorMiddlewar = (
     error: Error | AppError | undefined,
@@ -12,6 +13,12 @@ export const errorMiddlewar = (
             'success': false,
             'message': error.message
         })
+    }
+    if (error instanceof jwt.JsonWebTokenError) {
+        return res.status(401).json({
+            'success': false,
+            'message': 'kindly login again'
+        });
     }
     console.error(error);
     return res.status(500).json({

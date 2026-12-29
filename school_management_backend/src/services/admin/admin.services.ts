@@ -44,7 +44,7 @@ export const loginServices = async (
         throw appError;
     }
     if (!admin.userIsActive) {
-        throw new AppError("Your account is suspended. Contact the admin", 403);
+        throw new AppError("Your account is susspended. Contact the admin", 403);
     }
     const token = generat_token({ ...admin, userPasswordHash: undefined })
     return token;

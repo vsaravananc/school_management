@@ -8,6 +8,7 @@ import {
     loginValidator, 
     registerValidation 
 } from "../../validators/auth.validators.ts";
+import { authenticatAdmin } from "../../middlewars/admin.middlewar.ts";
 
 
 const authAdminRouter = Router();
@@ -22,6 +23,15 @@ authAdminRouter.post(
     validate(loginValidator),
     loginController
 );
+
+authAdminRouter.use(authenticatAdmin);
+
+authAdminRouter.get('/get_me', (req, res) => {
+     res.status(200).json({
+        'success': true,
+        'message': 'happy to have you'
+    })
+});
 
 
 export default authAdminRouter;
