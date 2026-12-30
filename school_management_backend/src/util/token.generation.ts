@@ -20,6 +20,8 @@ export const generat_token =  (payload: object) => {
     }
 }
 
-export const verify_token = (token: string) => {
-    return Jwt.verify(token, public_key, { algorithms: ['RS256'] });
+export const verify_token = (token: string): null | Jwt.JwtPayload => {
+    const playload = Jwt.verify(token, public_key, { algorithms: ['RS256'] });
+    if (typeof playload === "string") return null;
+    return playload;
 }

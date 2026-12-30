@@ -29,7 +29,8 @@ authAdminRouter.use(authenticatAdmin);
 authAdminRouter.get('/get_me', (req, res) => {
      res.status(200).json({
         'success': true,
-        'message': 'happy to have you'
+        'message': 'happy to have you',
+        'data' : req.user
     })
 });
 
