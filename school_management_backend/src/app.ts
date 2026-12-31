@@ -1,5 +1,6 @@
 import Express, { type Request, type Response } from "express";
 import adminRouter from "./routes/admin/index.ts";
+import studentRouter from "./routes/student/index.ts";
 import { errorMiddlewar } from "./middlewars/error.middlewar.ts";
 
 const app = Express();
@@ -14,6 +15,7 @@ app.get("/health", (req: Request, res: Response) => {
 });
 
 app.use(adminRouter);
+app.use(studentRouter);
 
 // global error handler
 app.use(errorMiddlewar);
