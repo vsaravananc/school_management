@@ -4,7 +4,7 @@ import { verify_token } from "../util/token.generation.ts";
 function token_validator(authorization: string | undefined): string | null {
   if (!authorization) return null;
   const [type, token] = authorization.split(" ");
-  if (type === "Bearer" && !token) return null;
+  if (type !== "Bearer" || !token) return null;
   return token;
 }
 
@@ -22,20 +22,19 @@ export const authenticatAdmin = (
   }
   try {
     const playload = verify_token(token);
-    if (!playload || playload.token_type !== "access_token" || playload.userRole !== "admin") {
-      return res.status(403).json({
+    if (!playload || playload.token_type !== "access_token") {
+      return res.status(401).json({
         success: false,
         message: "Invalid acess token",
       });
     }
-    const { userId, userRole, userIsActive, exp } = playload;
-    if (!exp || exp >= Date.now()) {
+    if (playload.userRole !== "admin") {
       return res.status(401).json({
         success: false,
-        message: "Session experied kindly login again",
+        message: "Admin not found.",
       });
     }
-    console.log(playload);
+    const { userId, userRole, userIsActive, exp } = playload;
     req.user = { userId, userRole, userIsActive };
   } catch (error) {
     return next(error);
