@@ -1,8 +1,8 @@
 import { Router } from "express";
-import authAdminRouter from './auth.routes.ts';
+import authAdminRouter from "./auth.routes.ts";
 
 const adminRouter = Router();
 
-adminRouter.use('/admin', authAdminRouter);
+adminRouter.use("/admin", authAdminRouter);
 
 export default adminRouter;

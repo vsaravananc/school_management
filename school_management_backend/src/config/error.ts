@@ -1,12 +1,7 @@
-
 export class AppError extends Error {
-    public readonly statusCode : number ;
-    constructor(
-        message?: string | undefined, 
-        statusCode : number = 500
-    ) {
-        super(message);
-        this.statusCode = statusCode;
-    };
-    
+  public readonly statusCode: number;
+  constructor(message?: string | undefined, statusCode: number = 500) {
+    super(message);
+    this.statusCode = statusCode;
+  }
 }
