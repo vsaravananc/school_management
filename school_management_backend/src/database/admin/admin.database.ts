@@ -36,6 +36,7 @@ export const findAdminByEmail = async (
     user_id,
     user_role,
     user_is_active,
+    null,
     user_password_hash,
     null,
     null,
@@ -50,12 +51,13 @@ export const findAdminById = async (
     [userId],
   );
   if (!admin || !admin.rowCount || admin.rowCount < 1) return null;
-  const { user_id, user_role, user_is_active, user_email, created_at } =
+  const { user_id, user_name, user_role, user_is_active, user_email, created_at } =
     admin.rows[0];
   return new UserModel(
     user_id,
     user_role,
     user_is_active,
+    user_name,
     null,
     user_email,
     created_at,

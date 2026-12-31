@@ -5,6 +5,7 @@ import {
   findAdminByEmail,
   findAdminById
 } from "../../database/admin/admin.database.ts";
+import type { UserModel } from "../../util/models/user.model.ts";
 import {
   compareHashPassword,
   hashPassword,
@@ -53,10 +54,13 @@ export const loginServices = async (email: string, password: string) => {
   return token;
 };
 
-export const fetchUserServices = async (userId: number) => {
-  const adminData = await findAdminById(userId);
-  if (!adminData) {
+export const fetchUserServices = async (userId: number): Promise<UserModel> => {
+  const admin = await findAdminById(userId);
+  if (!admin) {
     throw new AppError("No user found", 403);
   }
-  return {};
+  if (!admin.userIsActive) {
+    throw new AppError("Your account is susspended. Contact the admin", 403);
+  }
+  return admin;
 };
