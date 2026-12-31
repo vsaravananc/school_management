@@ -3,6 +3,7 @@ import {
   checkAdminExists,
   insertAdmin,
   findAdminByEmail,
+  findAdminById
 } from "../../database/admin/admin.database.ts";
 import {
   compareHashPassword,
@@ -35,7 +36,7 @@ export const loginServices = async (email: string, password: string) => {
     401,
   );
   const admin = await findAdminByEmail(trimEmail);
-  if (!admin) {
+  if (!admin || !admin.userPasswordHash) {
     throw appError;
   }
   const isPasswordMatched = await compareHashPassword(
@@ -53,5 +54,9 @@ export const loginServices = async (email: string, password: string) => {
 };
 
 export const fetchUserServices = async (userId: number) => {
-  const adminData = findAdminByEmail;
+  const adminData = await findAdminById(userId);
+  if (!adminData) {
+    throw new AppError("No user found", 403);
+  }
+  return {};
 };

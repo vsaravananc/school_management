@@ -32,7 +32,32 @@ export const findAdminByEmail = async (
   if (!admin || !admin.rowCount || admin.rowCount < 1) return null;
   const { user_id, user_role, user_is_active, user_password_hash } =
     admin.rows[0];
-  return new UserModel(user_id, user_role, user_is_active, user_password_hash);
+  return new UserModel(
+    user_id,
+    user_role,
+    user_is_active,
+    user_password_hash,
+    null,
+    null,
+  );
 };
 
-export const findAdminById = async (userId: number) => {};
+export const findAdminById = async (
+  userId: number,
+): Promise<UserModel | null> => {
+  const admin = await db.query(
+    "select user_id , user_name ,user_email,user_role,user_role,user_is_active,created_at from tb_users where user_id = $1",
+    [userId],
+  );
+  if (!admin || !admin.rowCount || admin.rowCount < 1) return null;
+  const { user_id, user_role, user_is_active, user_email, created_at } =
+    admin.rows[0];
+  return new UserModel(
+    user_id,
+    user_role,
+    user_is_active,
+    null,
+    user_email,
+    created_at,
+  );
+};

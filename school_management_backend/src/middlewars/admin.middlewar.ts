@@ -22,7 +22,7 @@ export const authenticatAdmin = (
   }
   try {
     const playload = verify_token(token);
-    if (!playload || playload.token_type !== "access_token") {
+    if (!playload || playload.token_type !== "access_token" || playload.userRole !== "admin") {
       return res.status(403).json({
         success: false,
         message: "Invalid acess token",
@@ -35,6 +35,7 @@ export const authenticatAdmin = (
         message: "Session experied kindly login again",
       });
     }
+    console.log(playload);
     req.user = { userId, userRole, userIsActive };
   } catch (error) {
     return next(error);
