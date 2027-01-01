@@ -1,5 +1,8 @@
 import type { Request, Response, NextFunction } from "express";
-import { registerServices } from "../../services/student/student.services.ts";
+import {
+    registerServices,
+    fetchListOfStudentServices
+} from "../../services/student/student.services.ts";
 
 
 export const registerController = async (
@@ -9,11 +12,28 @@ export const registerController = async (
 ) => {
     try {
         const { name, email, password } = req.body;
-        const student = await registerServices(name, email, password);
+        const response = await registerServices(name, email, password);
         res.status(201).json({
             'success': true,
-            'message': student
+            'message': response
         })
+    } catch (error) {
+        next(error);
+    }
+}
+
+export const fetchListOfStudentController = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const listOfStudents = await fetchListOfStudentServices();
+        res.send(200).json({
+            'success': 'true',
+            'message': 'Successfully fetched the list of students',
+            'data': listOfStudents
+        });
     } catch (error) {
         next(error);
     }

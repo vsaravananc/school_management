@@ -13,5 +13,9 @@ export const insertStudent = async (
 ) => {
     const result = await db.query('insert into tb_users(user_name,user_email,user_password_hash,user_role) values($1,$2,$3,$4)', [name, eamil, password, 'student']);
     return result;
+}
 
+export const fetchListOfStuden = async () => {
+    const result = await db.query('select user_id , user_name , user_email , user_role , user_is_active ,created_at from tb_users where user_role = $1', ['student']);
+    return result;
 }
