@@ -29,7 +29,7 @@ export const fetchListOfStudentController = async (
 ) => {
     try {
         const listOfStudents = await fetchListOfStudentServices();
-        res.send(200).json({
+        res.status(200).json({
             'success': 'true',
             'message': 'Successfully fetched the list of students',
             'data': listOfStudents
