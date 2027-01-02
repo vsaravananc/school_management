@@ -15,7 +15,11 @@ export const insertStudent = async (
     return result;
 }
 
-export const fetchListOfStuden = async () => {
-    const result = await db.query('select user_id , user_name , user_email , user_role , user_is_active ,created_at from tb_users where user_role = $1', ['student']);
+export const fetchListOfStuden = async (
+    limit: number,
+    offset: number,
+    search: string
+) => {
+    const result = await db.query('select user_id , user_name , user_email , user_role , user_is_active ,created_at from tb_users where user_role = $1 and user_name ilike $2 order by user_id limit $3 offset $4', ['student', `%${search}%`, limit, offset]);
     return result;
 }

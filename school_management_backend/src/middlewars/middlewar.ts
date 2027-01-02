@@ -18,6 +18,16 @@ export const validate = (
       }
     } else if (object && type == "header") {
       // we will work on feature
+    } else if (object && type == "query") {
+      const value = object.validate(req.query, {
+        errors: { wrap: { label: false } },
+      });
+      if (!value.value || value.error instanceof Joi.ValidationError) {
+        return res.status(422).json({
+          succes: false,
+          message: value.error?.message,
+        });
+      }
     }
     next();
   };

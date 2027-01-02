@@ -22,8 +22,15 @@ export const registerServices = async (
     return "Successfully added the user";
 }
 
-export const fetchListOfStudentServices = async () => {
-    const listOfStudents = await fetchListOfStuden();
+export const fetchListOfStudentServices = async (
+    page: number,
+    limit: number,
+    search: string
+) => {
+    const offset = (page - 1) * limit;
+    const listOfStudents = await fetchListOfStuden(
+        limit, offset, search
+    );
     if( !listOfStudents.rowCount || listOfStudents.rowCount < 1){
         return [];
     }

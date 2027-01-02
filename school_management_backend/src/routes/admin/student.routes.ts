@@ -6,11 +6,12 @@ import {
     registerController,
     fetchListOfStudentController,
  } from "../../controllers/student/student.controller.ts";
+import { studenQueryValidator } from "../../validators/query.validators.ts";
 
 const studentRouter = Express();
 
 studentRouter.use(authenticatAdmin);
-
+ 
 studentRouter.post(
     '/students',
     validate(registerValidation),
@@ -19,6 +20,7 @@ studentRouter.post(
 
 studentRouter.get(
     '/students',
+    validate(studenQueryValidator,'query'),
     fetchListOfStudentController
 )
 
